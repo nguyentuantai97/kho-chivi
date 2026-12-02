@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Kho Chí Ví</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111111">
+<!-- Biểu tượng khi lưu ra màn hình chính: iPhone / iPad (apple-touch-icon), Android (manifest), máy tính (favicon) -->
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kho Chí Ví">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+  html, body { margin: 0; height: 100%; background: #F0F2F5; }
+  /* Khung app chiếm trọn màn hình, chừa tai thỏ / thanh vuốt của iPhone */
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); box-sizing: border-box; }
+  #wait { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    font: 15px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #5B6472; background: #F0F2F5; }
+  #wait img { width: 120px; height: 120px; }
+  #wait a { color: #0055FF; }
+</style>
+</head>
+<body>
+<div id="wait"><img src="icon-192.png" alt=""><div>Đang mở Kho…</div>
+  <div id="slow" hidden>Chậm quá? <a href="" id="direct" target="_top">Mở trực tiếp</a></div></div>
+<iframe id="app" title="Quản lý kho" allow="web-share; clipboard-write; fullscreen"></iframe>
+<script>
+  // Link web app Google Apps Script (Triển khai → Quản lý → Phiên bản mới thì link GIỮ NGUYÊN)
+  var APP = 'https://script.google.com/macros/s/AKfycbwdKOHlY0BK84ctdKqXd1L3fHbSaVyyrDAtJsC_lLUhSANZOmpPKf0h5d42LMeG5DLw/exec';
+  var f = document.getElementById('app');
+  document.getElementById('direct').href = APP;
+  f.onload = function () { document.getElementById('wait').style.display = 'none'; };
+  setTimeout(function () { document.getElementById('slow').hidden = false; }, 12000);
+  f.src = APP;
+</script>
+</body>
+</html>
