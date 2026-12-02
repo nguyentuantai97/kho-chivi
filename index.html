@@ -30,8 +30,19 @@
   <div id="slow" hidden>Chậm quá? <a href="" id="direct" target="_top">Mở trực tiếp</a></div></div>
 <iframe id="app" title="Quản lý kho" allow="web-share; clipboard-write; fullscreen"></iframe>
 <script>
-  // Link web app Google Apps Script (Triển khai → Quản lý → Phiên bản mới thì link GIỮ NGUYÊN)
-  var APP = 'https://script.google.com/macros/s/AKfycbwdKOHlY0BK84ctdKqXd1L3fHbSaVyyrDAtJsC_lLUhSANZOmpPKf0h5d42LMeG5DLw/exec';
+  // KHUNG CỐ ĐỊNH — đừng sửa file này nữa. Phần chạy nằm ở shell.js, mỗi lần mở đều tải bản MỚI NHẤT (?v=thời gian)
+  // → sửa trang shortcut chỉ cần sửa shell.js + đẩy lên GitHub, shortcut đã tạo tự nhận (không phải tạo lại).
+  (function () {
+    var s = document.createElement('script');
+    s.src = 'shell.js?v=' + Date.now();
+    s.onerror = function () { if (!window.KHO_STARTED) fallback(); };
+    document.head.appendChild(s);
+    setTimeout(function () { if (!window.KHO_STARTED) fallback(); }, 6000);   // mạng chậm / lỗi → chạy bản dự phòng bên dưới
+  })();
+  // Bản dự phòng (giống shell.js lúc viết file này) — chỉ dùng khi không tải được shell.js
+  function fallback() {
+  window.KHO_STARTED = 'fallback';
+  var APP ='https://script.google.com/macros/s/AKfycbwdKOHlY0BK84ctdKqXd1L3fHbSaVyyrDAtJsC_lLUhSANZOmpPKf0h5d42LMeG5DLw/exec';
   // Giữ hộ app những gì app lưu (ghi nhớ đăng nhập, dữ liệu mở nhanh). Mở từ shortcut, điện thoại có thể xoá bộ nhớ
   // của app (nằm trong khung) khi tắt; bộ nhớ của trang này thì không → mở lại vẫn còn đăng nhập.
   // Chỉ nhận / trả cho đúng app Kho (địa chỉ *-script.googleusercontent.com của Google Apps Script), chỉ các mục kho_*.
@@ -55,6 +66,7 @@
   f.onload = function () { document.getElementById('wait').style.display = 'none'; };
   setTimeout(function () { document.getElementById('slow').hidden = false; }, 12000);
   f.src = APP;
+  }
 </script>
 </body>
 </html>
