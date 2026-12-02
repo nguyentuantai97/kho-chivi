@@ -1,6 +1,6 @@
 {
-  "name": "Quản lý kho Chí Ví",
-  "short_name": "Kho Chí Ví",
+  "name": "Quản Lí Kho",
+  "short_name": "Quản Lí Kho",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",
