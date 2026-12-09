@@ -15,9 +15,25 @@
   // của app (nằm trong khung) khi tắt; bộ nhớ của trang này thì không → mở lại vẫn còn đăng nhập.
   // Chỉ nhận / trả cho đúng app Kho (địa chỉ *-script.googleusercontent.com của Google Apps Script), chỉ các mục kho_*.
   var APP_ORIGIN = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
+  var f = document.getElementById('app');
+  // Kiểm toán E-01: đuôi địa chỉ trên là của MỌI app Apps Script (của bất kỳ ai) → trang lạ mở trang này (cửa sổ mới /
+  // nhúng khung) rồi hỏi là lấy được token đăng nhập. Nay chỉ trả lời cửa sổ NẰM TRONG khung #app của chính trang này
+  // (app Kho chạy sâu 2–3 lớp khung của Google: script.google.com → khung googleusercontent → khung chứa app).
+  function fromOurApp(src) {
+    var app = f && f.contentWindow;
+    if (!app || !src) return false;
+    try {
+      for (var w = src, i = 0; w && i < 8; i++) {
+        if (w === app) return true;
+        if (w === window || w === w.parent) return false;   // tới trang này / cửa sổ trên cùng mà không qua khung #app
+        w = w.parent;
+      }
+    } catch (x) {}
+    return false;
+  }
   window.addEventListener('message', function (e) {
     var d = e.data;
-    if (!APP_ORIGIN.test(e.origin) || !d || typeof d !== 'object') return;
+    if (!APP_ORIGIN.test(e.origin) || !d || typeof d !== 'object' || !fromOurApp(e.source)) return;
     try {
       if (d.kho === 'get') {
         var all = {};
@@ -30,7 +46,6 @@
     } catch (x) {}
   });
 
-  var f = document.getElementById('app');
   document.getElementById('direct').href = APP;
   f.onload = function () { document.getElementById('wait').style.display = 'none'; };
   setTimeout(function () { document.getElementById('slow').hidden = false; }, 12000);
